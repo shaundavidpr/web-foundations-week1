@@ -81,12 +81,17 @@ Reference URL: `https://example.com:443/page1`
 ## Practical Investigation
 ----
 | Case | OPTIONS request seen? | Main request result | Console error message | Key request/response headers | Fix needed |
-|---|---|---|---|---|---|
-| **1: Simple GET** |NO|201 Created|NONE | |NONE|
-| **2: Simple POST (form-encoded)** |NO|201 Created |NONE | |NONE|
-| **3: Non-simple POST (JSON)** |YES |Preflight: 204 No Content then main request: 201 Created204|NONE| |NONE|
-| **4: Preflight + credentials** |YES|Preflight: 204 No Content then main request: 201 Created| |
+|---|---|---|----------|---|---|
+| **1: Simple GET** |NO|201 Created|NONE |ACAC - true,  ACAO - null |NONE|
+| **2: Simple POST (form-encoded)** |NO|201 Created |NONE |ACAC - true,  ACAO - null |NONE|
+| **3: Non-simple POST (JSON)** |YES |Preflight: 204 No Content then main request: 201 Created204|NONE|ACAC - true,  ACAO - null  |NONE|
+| **4: Preflight + credentials** |YES|Preflight: 204 No Content then main request: 201 Created| The value of the 'Access-Control-Allow-Origin' header in the response must not be the wildcard '*' when the request's credentials mode is 'include'| ACAC - true,  ACAO - *|You need to change ACAO from the wildcard * to the specific origin that's making the request |
 
+## Part 2 – Real-World CORS Problem – Learning from a Developer
+### A real-world CORS or API communication problem they faced.
+- When I spoke to a dev, they came accross a CORS issue when connecting the frontend and backend.
+- They found error through the console in the devtools.
+- They solved it by instead of giving the * directly they gave the URL to the server so the browser can connect directly with the URL.
 ## Part 2 – Real-World CORS Problem – Learning from a Developer
 ### A real-world CORS or API communication problem they faced.
 - When I spoke to a dev, they came accross a CORS issue when connecting the frontend and backend.
